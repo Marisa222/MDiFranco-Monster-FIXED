@@ -31,6 +31,9 @@ public class Monster {
         if(special.equals("Quaffle")) {
             game.getGUI().displayMessage("MEOW!");
         }
+        if(special.equals("Snitch")) {
+            game.getGUI().displayMessage("Meow.");
+        }
 
     }
     
@@ -38,7 +41,13 @@ public class Monster {
     public int health() { return this.health; }
     public double damage() { 
         if(special.equals("pfundstein")) {
-            game.getGUI().displayMessage("Where's your YONDER!?");
+            game.getGUI().displayMessage("pfundstein: Where's your YONDER!?");
+        }
+        if(special.equals("Quaffle")) {
+            game.getGUI().displayMessage("Quaffle: MEOWWWWWWWWW!!!");
+        }
+        if(special.equals("Snitch")) {
+            game.getGUI().displayMessage("Snitch: Meow?!!!");
         }
         return Math.round(damage * 100.0) / 100.0;
     }

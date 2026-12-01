@@ -38,7 +38,7 @@ public class Game {
         gui = new MonsterBattleGUI("Marisa's Monster Battle");
         
 
-        int numMonsters = chooseDifficulty();
+        int difficulty = chooseDifficulty();
 
         maxHealth = 100;
         playerHealth = 75;
@@ -46,10 +46,15 @@ public class Game {
         gui.updatePlayerHealth(playerHealth);
         
         monsters = new ArrayList<>();
-        for (int i = 0; i < numMonsters; i++) {
-            monsters.add(new Monster(this));
-            monsters.add(new Monster (this, "pfundstein"));
-            monsters.add(new Monster (this, "Quaffle"));
+        if(difficulty == 0){
+            monsters.add(new Monster(this, "pfundstein"));
+        } else if (difficulty == 1){
+            monsters.add(new Monster(this, "Quaffle"));
+            monsters.add(new Monster(this, "Snitch"));
+        } else if (difficulty == 2){
+
+        } else {
+
         }
         gui.updateMonsters(monsters);
         
@@ -73,13 +78,8 @@ public class Game {
         gui.displayMessage("CHOOSE YOUR DIFFICULTY:");
 
         int choice = gui.waitForAction();
-
-        int numMonsters = 1 + choice;
-
-        gui.displayMessage("Difficulty selected: " + difficulties[choice] + " monsters!");
-        gui.pause(1500);
-        
-        return numMonsters;
+ 
+        return choice;
     }
 
 
