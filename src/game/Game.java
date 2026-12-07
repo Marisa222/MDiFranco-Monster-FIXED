@@ -49,12 +49,13 @@ public class Game {
         if(difficulty == 0){
             monsters.add(new Monster(this, "pfundstein"));
         } else if (difficulty == 1){
+            monsters.add(new Monster(this, "Nibbles"));
+            monsters.add(new Monster(this, "Aladdin"));
+        } else if (difficulty == 2){
             monsters.add(new Monster(this, "Quaffle"));
             monsters.add(new Monster(this, "Snitch"));
-        } else if (difficulty == 2){
-
         } else {
-
+            monsters.add(new Monster(this, "Mochi"));
         }
         gui.updateMonsters(monsters);
         
@@ -142,7 +143,10 @@ public class Game {
         
                 
             }
-        
+    public void reduceShield(int amount) {
+        shield = Math.max(0, shield - amount);
+
+    }
     
     private void defend() {
         shield += SHIELD_UP;

@@ -28,11 +28,20 @@ public class Monster {
         if(special.equals("pfundstein")) {
             game.getGUI().displayMessage("Keep leading... to your DOOM!");
         }
+        if(special.equals("Nibbles")) {
+            game.getGUI().displayMessage("*Rabbit sounds*");
+        }
+        if(special.equals("Aladdin")) {
+            game.getGUI().displayMessage("*Bobs head at you*");
+        }
         if(special.equals("Quaffle")) {
             game.getGUI().displayMessage("MEOW!");
         }
         if(special.equals("Snitch")) {
             game.getGUI().displayMessage("Meow.");
+        }
+        if(special.equals("Mochi")) {
+            game.getGUI().displayMessage("WOOF WOOF!");
         }
 
     }
@@ -42,9 +51,21 @@ public class Monster {
     public double damage() { 
         if(special.equals("pfundstein")) {
             game.getGUI().displayMessage("pfundstein: Where's your YONDER!?");
-            if(health < 30){
+            if(health < 10){
+                speed++;
+            }
+        if(special.equals("Nibbles")) {
+            game.getGUI().displayMessage("Nibbles: *Rabbit noises*");
+            if(speed < 10){
+                damage += 2;
+            }
+        }
+        if(special.equals("Aladdin")) {
+            game.getGUI().displayMessage("Aladdin: *Bearded Dragon noises*");
+            if(health < 20){
                 enrage();
             }
+        }
         }
         if(special.equals("Quaffle")) {
             game.getGUI().displayMessage("Quaffle: MEOWWWWWWWWW!!!");
@@ -53,6 +74,14 @@ public class Monster {
         }
         if(special.equals("Snitch")) {
             game.getGUI().displayMessage("Snitch: Meow?!!!");
+            game.reduceShield(10);
+            game.getGUI().displayMessage("Snitch scratched through 10 of your shield!");
+        }
+        if(special.equals("Mochi")) {
+            game.getGUI().displayMessage("Mochi: WOOF!!!!!!!");
+            if(health < 30){
+                enrage();
+            }
         }
         return Math.round(damage * 100.0) / 100.0;
     }
