@@ -15,7 +15,7 @@ public class Monster {
         // randomly generate health, damage, speed
         health = (int)(Math.random() * 80 + 1) + 20;
         // random 10 - 50
-        damage = (Math.random() * 41) + 10;
+        damage = (Math.random() * 21) + 10;
         // speed: random 1-10
         speed = (int)(Math.random() * 10) + 1;
         // by default, the monster doesn't have a special move
@@ -42,9 +42,14 @@ public class Monster {
     public double damage() { 
         if(special.equals("pfundstein")) {
             game.getGUI().displayMessage("pfundstein: Where's your YONDER!?");
+            if(health < 30){
+                enrage();
+            }
         }
         if(special.equals("Quaffle")) {
             game.getGUI().displayMessage("Quaffle: MEOWWWWWWWWW!!!");
+            this.heal(5);
+            game.getGUI().displayMessage("Quaffle healed for 5 HP!");
         }
         if(special.equals("Snitch")) {
             game.getGUI().displayMessage("Snitch: Meow?!!!");
